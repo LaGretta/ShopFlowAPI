@@ -56,7 +56,7 @@ public class AuthService : IAuthService
     {
         var find = await _authRepository.GetUserByEmailAsync(dto.Email);
         if (find == null || !_passwordHasher.Verify(dto.Password, find.PasswordHash))
-            throw new Exception("Email or password is incorrect");
+            throw new UnauthorizedAccessException("Email or password is incorrect");
         
         var response = _mapper.Map<AuthResponseDto>(find);
         response.Token = _tokenGenerator.GenerateToken(find);

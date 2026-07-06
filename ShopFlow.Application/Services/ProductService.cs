@@ -41,7 +41,7 @@ public class ProductService : IProductService
     {
         var get = await _productRepository.GetProductByIdAsync(id);
         if(get == null)
-            throw new Exception("Product not found");
+            throw new KeyNotFoundException("Product not found");
         
         return _mapper.Map<ProductResponseDto>(get);
     }

@@ -16,7 +16,7 @@ public class AuthRepository : IAuthRepository
 
     public async Task<User?> GetUserByEmailAsync(string email)
     {
-         var find = await _dbContext.Users.FindAsync(email);
+         var find = await _dbContext.Users.FirstOrDefaultAsync(x => x.Email == email);
          return find;
     }
 
