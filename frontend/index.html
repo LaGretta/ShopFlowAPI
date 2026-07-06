@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopFlow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome">🛍️ <span>ShopFlow</span></div>
+    <nav class="nav">
+      <button class="nav-btn" data-view="catalog">Catalog</button>
+      <button class="nav-btn" data-view="cart">
+        Cart <span class="badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-btn" data-view="orders" data-auth-only>Orders</button>
+      <span class="spacer"></span>
+      <span class="user-chip" id="userChip" hidden></span>
+      <button class="nav-btn" data-view="auth" id="loginBtn">Sign in</button>
+      <button class="nav-btn ghost" id="logoutBtn" hidden>Log out</button>
+    </nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <template id="tpl-auth">
+    <section class="panel narrow">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+
+      <form class="form" data-form="login">
+        <label>Email<input type="email" name="email" required placeholder="you@example.com" /></label>
+        <label>Password<input type="password" name="password" required placeholder="••••••" /></label>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+
+      <form class="form" data-form="register" hidden>
+        <label>Username<input name="username" required minlength="3" placeholder="jane" /></label>
+        <label>Email<input type="email" name="email" required placeholder="you@example.com" /></label>
+        <label>Password<input type="password" name="password" required minlength="6" placeholder="min 6 chars" /></label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+    </section>
+  </template>
+
+  <footer class="footer">
+    <label class="api-config">
+      API base
+      <input id="apiBase" spellcheck="false" />
+    </label>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿services:
+  api:
+    build:
+      context: ..                          # ← дві крапки = піднятись на рівень вище (в корінь)
+      dockerfile: ShopFlowAPI/Dockerfile
+    container_name: shopflow-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=mssql;Database=ShopFlowDb;User Id=sa;Password=YourPass123!;TrustServerCertificate=true
+      - Jwt__Key=THIS_IS_SUPER_SECRET_KEY_FOR_SHOP_FLOW_API_123456789
+      - Jwt__Issuer=ShopFlowAPI
+      - Jwt__Audience=ShopFlowClient
+    depends_on:
+      - mssql
+    networks:
+      - shopflow-net
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: shopflow-mssql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourPass123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    networks:
+      - shopflow-net
+
+volumes:
+  mssql_data:
+
+networks:
+  shopflow-net:
+    driver: bridge
